@@ -1,0 +1,19 @@
+program: test-demo
+instructions:
+  - op: LC
+    reg: R12
+    value: 790
+    
+  - op: RM
+    target: R6
+    base: R16
+    offset: 5
+
+  - op: WM
+    source: R6
+    base: R16
+    offset: 5
+
+  - op: NEG
+    src1: R2
+    dst: R3
