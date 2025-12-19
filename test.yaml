@@ -1,19 +1,72 @@
-program: spec-tests
+program: stage3-smoke-test
 instructions:
   - op: LC
-    reg: R12
-    value: 950
+    reg: R16
+    value: 200
 
-  - op: RM
-    target: R6
-    base: R16
-    offset: 5
-
+  - op: LC
+    reg: R6
+    value: 10
   - op: WM
-    source: R13
-    base: R11
+    source: R6
+    base: R16
     offset: 0
 
-  - op: NEG
-    src1: R3
-    dst: R13
+  - op: LC
+    reg: R6
+    value: 20
+  - op: WM
+    source: R6
+    base: R16
+    offset: 1
+
+  - op: LC
+    reg: R6
+    value: 30
+  - op: WM
+    source: R6
+    base: R16
+    offset: 2
+
+  - op: RM
+    target: R1
+    base: R16
+    offset: 0
+  - op: RM
+    target: R2
+    base: R16
+    offset: 1
+  - op: RM
+    target: R3
+    base: R16
+    offset: 2
+
+  - op: LC
+    reg: R17
+    value: 230
+
+  - op: WM
+    source: R1
+    base: R17
+    offset: 0
+  - op: WM
+    source: R2
+    base: R17
+    offset: 1
+  - op: WM
+    source: R3
+    base: R17
+    offset: 2
+
+  - op: RM
+    target: R4
+    base: R17
+    offset: 0
+  - op: RM
+    target: R5
+    base: R17
+    offset: 1
+  - op: RM
+    target: R6
+    base: R17
+    offset: 2
