@@ -20,6 +20,13 @@ def decode_rm_wm(mem, ip):
     D = (w >> 16) & 0x1F
     return {"A": A, "B": B, "C": C, "D": D, "size": 3}
 
+def decode_neg(mem, ip):
+    w = mem[ip] | (mem[ip + 1] << 8)
+    A = w & 0x3F
+    B = (w >> 6) & 0x1F
+    C = (w >> 11) & 0x1F
+    return {"A": A, "B": B, "C": C, "size": 2}
+
 def dump_xml(mem, start, end, out_path):
     root = ET.Element("memory")
     root.set("start", str(start))
@@ -76,6 +83,14 @@ def main():
                 print(f"Тест (A={ins['A']}, B={ins['B']}, C={ins['C']}, D={ins['D']}):")
             addr = regs[ins["B"]] + ins["C"]
             mem[addr] = regs[ins["D"]]
+            ip += ins["size"]
+            continue
+
+        if A == 3:
+            ins = decode_neg(mem, ip)
+            if args.mode == "test":
+                print(f"Тест (A={ins['A']}, B={ins['B']}, C={ins['C']}):")
+            regs[ins["C"]] = -regs[ins["B"]]
             ip += ins["size"]
             continue
 
