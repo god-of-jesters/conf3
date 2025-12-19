@@ -1,19 +1,19 @@
-program: test-demo
+program: spec-tests
 instructions:
   - op: LC
     reg: R12
-    value: 790
-    
+    value: 950
+
   - op: RM
     target: R6
     base: R16
     offset: 5
 
   - op: WM
-    source: R6
-    base: R16
-    offset: 5
+    source: R13
+    base: R11
+    offset: 0
 
   - op: NEG
-    src1: R2
-    dst: R3
+    src1: R3
+    dst: R13
